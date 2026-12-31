@@ -1,0 +1,157 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="Waveform | Allen Su" description="Waveform is building a foundation model for broadband neural recordings to better characterize how drugs affect neuronal function. We’re starting in vitro.">
+	<article>
+		<h1>Waveform</h1>
+
+		<p>Waveform is building a foundation model for broadband neural recordings to better characterize how drugs affect neuronal function. We’re starting in vitro.</p>
+
+		<p>At BrainGate, I studied how neurons in motor cortex encode complex movement trajectories with Prof Chethan Pandarinath. BrainGate pioneered modern intracortical brain-computer interfaces (BCIs), implanting the first chronic Utah Array in the human motor cortex in 2004, 12 years before Neuralink was founded. I ran clinical intracortical BCI sessions through BrainGate at Georgia Tech.</p>
+
+		<p>Decoding intended movements from neural recordings led me to a broader question about what else we could infer from neural activity, particularly when we deliberately perturb it.</p>
+
+		<p>At Waveform, we’re applying this approach to pharmacology. By studying how neural activity changes in response to a drug, we aim to better understand its effects on neuronal function.</p>
+
+		<figure>
+			<a href="/thesis/array.jpg" aria-label="View full-size figure: Neurons on a high-density microelectrode array (MEA)">
+				<img src="/thesis/array.jpg" width="856" height="478" alt="Electrodes with detected activity are highlighted in two shades of blue over a micrograph of the same neurons." loading="lazy" decoding="async" />
+			</a>
+			<figcaption>
+				Neurons on a high-density microelectrode array (MEA). The colored points on the right show where the electrodes picked up activity.
+				<a href="https://doi.org/10.3389/fnins.2016.00421">Deligkaris et al., Fig. 1.</a>
+				(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
+			</figcaption>
+		</figure>
+
+		<p>A lot of the information relevant to drug discovery is discarded early in analysis. Labs record thousands of voltage samples per second per electrode and end up comparing compounds on a handful of metrics like firing rate, bursting and synchrony.</p>
+
+		<p>First, we’ll analyze neural recordings from pharma companies to determine which compounds can be distinguished using the raw voltage that they couldn’t before. Long term, we’ll run our own experiments in house, build a proprietary dataset of neuronal responses to drugs and use it to develop our own therapeutics.</p>
+
+		<h2>Pharmacological relevance of action potential morphology</h2>
+
+		<p>Conventional MEA analysis typically reduces extracellular voltage recordings to spike trains, from which metrics such as firing rate, burst frequency, and network synchrony are derived. While these metrics capture temporal and population-level activity, they discard information encoded in the morphology of individual action potentials.</p>
+
+		<figure>
+			<a href="/thesis/waveforms.jpg" aria-label="View full-size figure: The electrodes pick up different waveforms near the cell body (A) and along the axon (B)">
+				<img src="/thesis/waveforms.jpg" width="844" height="697" alt="The somatic traces have pronounced downward peaks, while the axonal traces have smaller peaks of both polarities." loading="lazy" decoding="async" />
+			</a>
+			<figcaption>
+				The electrodes pick up different waveforms near the cell body (A) and along the axon (B). The colored traces on the right correspond to the locations marked on the left.
+				<a href="https://doi.org/10.3389/fnins.2016.00421">Deligkaris et al., Fig. 3.</a>
+				(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
+			</figcaption>
+		</figure>
+
+		<p>Extracellular action potential morphology is influenced by several confounding factors, including electrode geometry, recording hardware, and the spatial relationship between the electrode and the neuron. This presents a challenge for models trained across heterogeneous datasets, where recording-specific variability may obscure biologically relevant features.</p>
+
+		<p>By comparing waveform morphology before and after compound administration within the same recording, we aim to isolate drug-induced changes, characterize their concentration dependence, and assess their reproducibility across neuronal cultures and recording platforms. Our goal is to identify electrophysiological signatures that generalize across experimental conditions.</p>
+
+		<h2>Validating pharmacological signatures</h2>
+
+		<p>Our initial validation will focus on retrospective electrophysiological datasets from pharmaceutical partners containing well-characterized reference compounds. Using a blinded subset of compounds, we will evaluate whether learned representations of neuronal activity can identify pharmacologically similar compounds based on predefined biological criteria.</p>
+
+		<p>Previous studies have demonstrated that conventional electrophysiological features can distinguish between pharmacological responses. <a href="https://doi.org/10.3389/fnins.2022.1050150">Kuroda et al.</a>, for example, used principal component analysis (PCA) on a subset of electrophysiological parameters to differentiate the responses of human primary astrocytes to several seizurogenic compounds.</p>
+
+		<figure>
+			<a href="/thesis/responses.jpg" aria-label="View full-size figure: PCA of electrophysiological responses in human primary astrocytes following compound administration">
+				<img src="/thesis/responses.jpg" width="4319" height="1743" alt="Scatterplots show how astrocyte responses cluster by compound and concentration." loading="lazy" decoding="async" />
+			</a>
+			<figcaption>
+				PCA of electrophysiological responses in human primary astrocytes following compound administration. Colors denote individual compounds, with darker shades indicating increasing concentrations.
+				<a href="https://doi.org/10.3389/fnins.2022.1050150">Kuroda et al., Fig. 5.</a>
+				(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
+			</figcaption>
+		</figure>
+
+		<p>We will benchmark our model against conventional MEA analysis, spike-based models, and manually engineered waveform features to quantify the incremental predictive value of broadband voltage. Evaluation will include generalization to unseen compounds, experimental batches, and independent laboratories. Pretreatment recordings will serve as negative controls to identify potential confounding effects arising from experimental design.</p>
+
+		<p>Our preliminary work has focused on broadband voltage reconstruction, spike preservation during tokenization, and neural activity forecasting. While we have observed improvements in spike recovery, the next milestone is to establish whether these representations improve pharmacological characterization and, ultimately, compound prioritization.</p>
+
+		<h2>Generalization across experimental conditions</h2>
+
+		<p>A limitation of developing task-specific models for drug discovery is the volume of labeled data required for each combination of cell type, disease model, and recording platform. Generating these datasets independently is expensive and limits the scalability of computational approaches to electrophysiology.</p>
+
+		<p>Recent work in neural representation learning suggests that models pretrained on heterogeneous neural recordings can learn representations that generalize across experimental conditions. The <a href="https://arxiv.org/abs/2108.01210">Neural Data Transformer</a> demonstrated self-supervised representation learning from neural population activity, while <a href="https://poyo-brain.github.io/">POYO</a> demonstrated the feasibility of training a single decoder across multiple subjects and recording sessions.</p>
+
+		<p>We believe a similar approach can be applied to pharmacology. By pretraining on large volumes of broadband electrophysiological recordings, we aim to learn representations of neuronal function that can be adapted to downstream pharmacological tasks with substantially fewer labeled examples. One measure of our success will be the reduction in the number of reference compounds required to achieve a given level of predictive accuracy in a previously unseen experimental setting.</p>
+
+		<p>This capability is particularly relevant given the regulatory shift toward human-derived preclinical models. The <a href="https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm#:~:text=SEC.%203209.%20ANIMAL%20TESTING%20ALTERNATIVES.">FDA Modernization Act 2.0</a>, enacted in 2022, explicitly recognized alternatives to animal testing, including cell-based assays and computational models. In March 2026, the FDA released <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-considerations-use-new-approach-methodologies-drug-development">draft guidance</a> outlining considerations for validating these new approach methodologies (NAMs) in drug development.</p>
+
+		<p>As pharmaceutical companies increasingly evaluate human-derived neuronal cultures for preclinical testing, the ability to extract reproducible and predictive biological information across experimental conditions could become increasingly valuable. Our initial focus is internal compound prioritization, with the longer-term objective of establishing the predictive validity necessary to support regulatory decision-making.</p>
+
+		<h2>Commercial opportunity in preclinical drug discovery</h2>
+
+		<p>Our initial customers are pharmaceutical companies and contract research organizations (CROs) conducting in vitro electrophysiological assays for drug discovery and safety pharmacology. Of the 38 pharmaceutical companies and 16 CROs we evaluated, 11 and 12 respectively had publicly documented use of conventional or high-density microelectrode arrays.</p>
+
+		<p>Our initial commercial offering will focus on functional drug phenotyping, enabling researchers to characterize compound-induced changes in neuronal activity, identify pharmacologically similar compounds, and prioritize candidates for further investigation using existing experimental data.</p>
+
+		<p>At an assumed annual contract value of $100,000, a market of 100–500 laboratories would represent a $10–50M annual software opportunity. While these estimates remain preliminary, they illustrate the limitations of a business focused exclusively on electrophysiological analysis software.</p>
+
+		<p>We see a substantially larger opportunity in expanding upstream into experimental data generation and downstream into drug discovery. By integrating our models with proprietary experimental infrastructure, we can participate in a larger share of pharmaceutical R&amp;D expenditure and eventually capture the economic value of the therapeutics we discover.</p>
+
+		<h2>Generating proprietary electrophysiological data</h2>
+
+		<p>The global drug discovery outsourcing market was estimated at <a href="https://www.grandviewresearch.com/industry-analysis/drug-discovery-outsourcing-market">$8.1B in 2025</a>. We intend to enter this market by expanding our capabilities to include the experimental studies necessary to validate and further characterize our model predictions.</p>
+
+		<p>One of the limitations of training foundation models on existing pharmaceutical datasets is the lack of standardization across experiments. Two laboratories may screen entirely different compound libraries using different neuronal cultures, recording platforms, and experimental protocols. Without sufficient overlap between datasets, it becomes difficult to distinguish biological variability from experimental variability.</p>
+
+		<p>For this reason, we believe the marginal value of generating strategically selected data will eventually exceed that of acquiring additional historical recordings. Screening a common panel of 50 reference compounds across ten laboratories, for example, could provide more information about cross-laboratory generalization than acquiring recordings from thousands of additional compounds screened under unrelated conditions.</p>
+
+		<p>We will initially conduct these experiments through external research partners while identifying which experimental capabilities warrant internal development.</p>
+
+		<h2>Integrating experimental infrastructure with model development</h2>
+
+		<p>As our models improve, we expect our ability to identify informative experiments to become increasingly valuable. Given two compounds with similar electrophysiological signatures, we may want to characterize differences in their concentration-response relationships, reversibility, or effects across disease-specific neuronal cultures.</p>
+
+		<p>Bringing these capabilities in-house would allow us to reduce experimental turnaround times, standardize data generation, and continuously incorporate experimental results into model development.</p>
+
+		<p>We ultimately intend to build a proprietary atlas of neuronal responses to chemical perturbations across compounds, concentrations, cell types, genetic backgrounds, and disease states. Each experiment would contribute to our understanding of neuronal function while informing the selection of subsequent experiments.</p>
+
+		<p>Data ownership is another important consideration. Pharmaceutical companies may be willing to pay for the analysis of their proprietary datasets without granting us the rights to use those recordings for model training or pursue discoveries derived from them. Generating our own data allows us to retain these rights and accumulate biological knowledge independently of our commercial partnerships.</p>
+
+		<h2>From functional characterization to therapeutic discovery</h2>
+
+		<p>We expect neural foundation models to become increasingly commoditized as architectures mature, training costs decline, and open-source alternatives become available. Electrophysiology hardware manufacturers will also have an incentive to integrate comparable analytical capabilities directly into their existing platforms.</p>
+
+		<p>We believe the long-term economic value will therefore accrue to companies that own proprietary experimental datasets, have the infrastructure to validate biological predictions, and retain the intellectual property associated with their discoveries.</p>
+
+		<p>Our initial models will characterize neuronal responses following compound administration. As we accumulate paired molecular and electrophysiological data, we aim to predict the effects of previously unseen compounds based on their chemical structure, concentration, and the biological characteristics of the neuronal system. This would allow us to prioritize compounds computationally before conducting physical experiments and eventually inform the design of novel molecules.</p>
+
+		<p>Genetically defined epilepsies represent one potential application. In patient-derived neuronal cultures exhibiting pathological network activity, compounds that broadly suppress neuronal function may appear effective when evaluated primarily through reductions in firing rate or bursting. A more comprehensive representation of neuronal activity could help identify compounds that selectively attenuate pathological activity while preserving physiological network function.</p>
+
+		<p>Before initiating an internal therapeutic program, we intend to prospectively evaluate whether our models can identify viable candidates that conventional screening methods overlook. The relevant benchmarks will be improvements in experimentally validated hit rates, development timelines, and the cost of identifying promising candidates, alongside evidence of translational relevance.</p>
+
+		<p>Where we demonstrate a meaningful advantage, we intend to develop proprietary therapeutic assets and retain the flexibility to pursue pharmaceutical licensing agreements, co-development partnerships, or independent clinical development.</p>
+
+		<h2>Our next milestones</h2>
+
+		<p>We are raising to fund model development, experimental validation, and proprietary data generation.</p>
+
+		<p>During this period, we intend to demonstrate that representations learned from broadband neural recordings improve pharmacological characterization relative to conventional approaches, establish generalization across independent laboratories, and initiate our first internally designed perturbation studies.</p>
+
+		<p>The primary objective of this round is to establish whether our models can improve compound selection sufficiently to justify scaling our experimental infrastructure and pursuing proprietary drug discovery programs.</p>
+	</article>
+</SiteLayout>
+
+<style>
+	article { max-width: 67ch; margin-inline: auto; }
+	h1 { margin-bottom: 1.5rem; }
+	h2 { margin-top: 3rem; text-wrap: balance; font-size: clamp(1.3rem, 3vw, 1.5rem); }
+	p { text-wrap: pretty; margin-bottom: 1.25em; }
+	p:first-of-type { font-size: 1.125em; line-height: 1.55; margin-bottom: 1.5em; }
+	figure { margin: 2rem 0; }
+	figure > a { display: block; cursor: zoom-in; }
+	img { display: block; width: 100%; height: auto; }
+	figcaption { margin-top: 0.75rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.55; text-wrap: pretty; }
+	figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+	figcaption a:hover { color: var(--link-color); }
+	@media (max-width: 1100px) {
+		/* Keep the color picker below the essay when there is no room in the margin. */
+		:global(#color-editor) { position: relative; width: fit-content; margin-left: auto; }
+	}
+	@media (max-width: 760px) {
+		:global(.sidebar nav) { column-gap: 3vw; }
+	}
+</style>
